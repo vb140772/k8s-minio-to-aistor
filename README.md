@@ -37,3 +37,39 @@ mc ls myminio
 ```
 
 For the full procedure (discovery, values, operator install, Retain + PVC steps), see [docs/UPGRADE_OSS_TO_AISTOR.md](docs/UPGRADE_OSS_TO_AISTOR.md).
+
+## Running on Azure (AKS)
+
+The scripts work on Azure Managed Kubernetes. Configs default to `storageClassName: hostpath` (for Kind/k3s). On AKS you must use an AKS storage class.
+
+**1. Set storage class for AKS**
+
+In `configs/statefulset.yaml`, set both `volumeClaimTemplates[].spec.storageClassName` to an AKS storage class, e.g. `managed-csi` (Azure Disk):
+
+```yaml
+storageClassName: managed-csi
+```
+
+If you use `configs/objectstore-values.yaml` for the upgrade, set the same `storageClassName` under the pool (e.g. `objectStore.pools[0].storageClassName: managed-csi`). If you use `configs/pvc-aistor-bindings.yaml`, set `storageClassName` there as well.
+
+**2. Deploy OSS MinIO on AKS**
+
+Ensure `kubectl` is targeting your AKS cluster, then from repo root:
+
+```bash
+./scripts/deploy-oss.sh
+```
+
+**3. Upgrade to AIStor on AKS**
+
+Same as quick start; use the same namespace/name/pool/values that match your OSS deployment:
+
+```bash
+./scripts/upgrade-oss-to-aistor.sh --yes \
+  --namespace minio-aks-dev \
+  --name myminio \
+  --pool pool-0 \
+  --values configs/objectstore-values.yaml
+```
+
+For discovery, Retain + PVC steps, and verification, see [docs/UPGRADE_OSS_TO_AISTOR.md](docs/UPGRADE_OSS_TO_AISTOR.md).
