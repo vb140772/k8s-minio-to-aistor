@@ -57,7 +57,7 @@ objectStore:
       volumesPerServer: <M>   # from volumeClaimTemplates count
       size: <size>           # e.g. 5Gi, 55Gi (from PVC spec)
       storageClassName: <sc> # from PVC spec
-      # storageNamePrefix: ''  # only if reusing existing PVCs (advanced)
+      # storageNamePrefix: ''  # optional; only changes prefix (e.g. data), not full PVC name pattern
   mountPath: /export          # AIStor default; match only if reusing paths
   subPath: ""                # empty for root under mountPath
 secrets:
@@ -69,6 +69,9 @@ secrets:
 
 - Omit `storageNamePrefix` or use the chart default.
 - See [K8S_INSTALLATION_AND_MIGRATION.md](https://github.com/miniohq/aistor-operator/blob/main/docs/K8S_INSTALLATION_AND_MIGRATION.md) for `subPath` and `storageNamePrefix` details.
+
+**Why we delete and recreate PVCs (cannot keep OSS names via Helm/values):**  
+The AIStor operator and Kubernetes StatefulSets generate PVC names in a fixed pattern: `{storageNamePrefix}{volumeIndex}-{objectStoreName}-{poolName}-{podOrdinal}` (e.g. `data0-myminio-pool-0-0`). The chart only lets you set `storageNamePrefix` (e.g. `data`); the rest is derived from the ObjectStore name, pool name, and replica ordinal. OSS deployments use a different pattern (e.g. one template name like `export-0-minio-aks-dev-minio`, giving `export-0-minio-aks-dev-minio-0`). There is no values or chart option to adopt existing OSS PVC names; the only supported path is Retain PVs, delete old PVCs, clear PV `claimRef`, and create new PVCs with AIStor-expected names that bind to the same PVs.
 
 The detailed procedure to reuse existing PVs (Retain, delete old PVCs, clear claimRef, create new PVCs) is in Step 4.
 
