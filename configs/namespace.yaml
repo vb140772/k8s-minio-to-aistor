@@ -1,0 +1,14 @@
+# Copyright (C), MinIO, Inc.
+# Licensed under the MinIO Software License.
+# Use of this software is governed by your Enterprise Agreement with MinIO,
+# or, if you do not have one, by the terms permitting a single non-production,
+# internal evaluation instance only.
+# See the LICENSE file for details.
+#
+# Reproduces the topology of the AKS discovery (minio-aks-dev): 2 servers,
+# 2 volumes per server, /export-0 and /export-1. For local k3s testing of
+# AIStor upgrade procedure. Uses k3s local-path and smaller PVCs.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: minio-aks-dev

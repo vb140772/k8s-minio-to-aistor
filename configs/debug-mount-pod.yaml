@@ -1,0 +1,42 @@
+# Copyright (C), MinIO, Inc.
+# Licensed under the MinIO Software License.
+# Use of this software is governed by your Enterprise Agreement with MinIO,
+# or, if you do not have one, by the terms permitting a single non-production,
+# internal evaluation instance only.
+# See the LICENSE file for details.
+#
+# Debug pod that mounts all 4 data PVCs. Connect: kubectl exec -it debug-volumes -n minio-aks-dev -- sh
+# Then ls /data0-0 /data0-1 /data1-0 /data1-1
+apiVersion: v1
+kind: Pod
+metadata:
+  name: debug-volumes
+  namespace: minio-aks-dev
+spec:
+  containers:
+    - name: shell
+      image: busybox:1.36
+      command: ["sleep", "infinity"]
+      volumeMounts:
+        - name: data0-0
+          mountPath: /data0-0
+        - name: data0-1
+          mountPath: /data0-1
+        - name: data1-0
+          mountPath: /data1-0
+        - name: data1-1
+          mountPath: /data1-1
+  volumes:
+    - name: data0-0
+      persistentVolumeClaim:
+        claimName: data0-myminio-pool-0-0
+    - name: data0-1
+      persistentVolumeClaim:
+        claimName: data0-myminio-pool-0-1
+    - name: data1-0
+      persistentVolumeClaim:
+        claimName: data1-myminio-pool-0-0
+    - name: data1-1
+      persistentVolumeClaim:
+        claimName: data1-myminio-pool-0-1
+  restartPolicy: Never

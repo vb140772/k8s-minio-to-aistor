@@ -1,0 +1,61 @@
+# Copyright (C), MinIO, Inc.
+# Licensed under the MinIO Software License.
+# Use of this software is governed by your Enterprise Agreement with MinIO,
+# or, if you do not have one, by the terms permitting a single non-production,
+# internal evaluation instance only.
+# See the LICENSE file for details.
+#
+# New PVCs bound to existing PVs (after OSS PVC deletion and claimRef clear).
+# Apply after: patch PVs to Retain, delete OSS resources and PVCs, clear PV claimRef.
+# Mapping: export-0-minio-0 -> data0, export-0-minio-1 -> data0, export-1-* -> data1
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data0-myminio-pool-0-0
+  namespace: minio-aks-dev
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: hostpath
+  resources:
+    requests:
+      storage: 5Gi
+  volumeName: pvc-853c7e6c-35c9-44d4-b1a0-b05475f52ba6
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data0-myminio-pool-0-1
+  namespace: minio-aks-dev
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: hostpath
+  resources:
+    requests:
+      storage: 5Gi
+  volumeName: pvc-cf1698e7-9455-4f6b-8317-ae22765678e5
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data1-myminio-pool-0-0
+  namespace: minio-aks-dev
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: hostpath
+  resources:
+    requests:
+      storage: 5Gi
+  volumeName: pvc-8165ae1f-8b45-404d-a0c9-c8c2eef8a9bd
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data1-myminio-pool-0-1
+  namespace: minio-aks-dev
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: hostpath
+  resources:
+    requests:
+      storage: 5Gi
+  volumeName: pvc-54a6acb3-e103-4d65-b9e5-5f3d1f362a5a

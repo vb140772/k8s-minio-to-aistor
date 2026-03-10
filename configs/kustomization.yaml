@@ -1,0 +1,22 @@
+# Copyright (C), MinIO, Inc.
+# Licensed under the MinIO Software License.
+# Use of this software is governed by your Enterprise Agreement with MinIO,
+# or, if you do not have one, by the terms permitting a single non-production,
+# internal evaluation instance only.
+# See the LICENSE file for details.
+#
+# Deploy: kubectl apply -k configs/
+# Deploy with full cleanup and test data: ./scripts/deploy-oss.sh
+# Remove: kubectl delete -k configs/
+# Console: NodePort 30950. API: NodePort 30900.
+# Host mc alias: ./scripts/mc-alias.sh [host]
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - namespace.yaml
+  - secret.yaml
+  - serviceaccount.yaml
+  - service-headless.yaml
+  - service.yaml
+  - statefulset.yaml

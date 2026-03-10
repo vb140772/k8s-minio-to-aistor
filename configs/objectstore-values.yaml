@@ -1,0 +1,30 @@
+# Copyright (C), MinIO, Inc.
+# Licensed under the MinIO Software License.
+# Use of this software is governed by your Enterprise Agreement with MinIO,
+# or, if you do not have one, by the terms permitting a single non-production,
+# internal evaluation instance only.
+# See the LICENSE file for details.
+#
+# AIStor ObjectStore Helm values for upgrading from the OSS repro in this directory.
+# Structure follows docs/UPGRADE_OSS_TO_AISTOR.md Step 2. New PVCs (no storageNamePrefix).
+# OSS topology: 2 servers, 2 volumes per server, 5Gi, hostpath → same here.
+objectStore:
+  name: myminio
+  pools:
+    - servers: 2
+      name: pool-0
+      volumesPerServer: 2
+      size: 5Gi
+      storageClassName: hostpath
+  mountPath: /export
+  subPath: ""
+  services:
+    minio:
+      serviceType: NodePort
+      nodePort: 30900
+    console:
+      serviceType: NodePort
+      nodePort: 30950
+secrets:
+  accessKey: minioadmin
+  secretKey: minioadmin
